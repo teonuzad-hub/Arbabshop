@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>دفتر حساب ارباب | خرید، تعمیر و فروش موبایل</title>
+  <title>دفتر حساب ارباب | مدیریت سرمایه و مطالبات موبایل</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -15,6 +15,7 @@
       --danger: #da3633;
       --warning: #d29922;
       --info: #58a6ff;
+      --purple: #a371f7;
       --input-bg: #0b0e14;
       --input-border: #21262d;
     }
@@ -59,8 +60,10 @@
     }
     .metric-card.full { grid-column: span 2; }
     .metric-title { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
-    .metric-value { font-size: 17px; font-weight: bold; color: #fff; }
+    .metric-value { font-size: 16px; font-weight: bold; color: #fff; }
     .metric-value.profit { color: #3fb950; }
+    .metric-value.debt { color: #f0883e; }
+    .metric-value.capital { color: #58a6ff; }
     
     .card {
       background: var(--card);
@@ -95,22 +98,25 @@
     .btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 10px; font-size: 13px; margin-top: 4px; }
     .btn-secondary { background: #21262d; color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #000; }
     .btn-restore { background: #8957e5; color: #fff; }
 
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--card-border);
       padding-bottom: 8px;
+      overflow-x: auto;
     }
     .tab-btn {
       background: none;
       border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 7px 11px;
+      font-size: 12px;
       border-radius: 6px;
+      white-space: nowrap;
     }
     .tab-btn.active {
       background: #21262d;
@@ -124,6 +130,9 @@
       border-radius: 8px;
       padding: 12px;
       margin-bottom: 10px;
+    }
+    .item-card.is-held {
+      border-color: #d29922;
     }
     .item-top {
       display: flex;
@@ -140,8 +149,10 @@
     }
     .badge-in_progress { color: var(--warning); }
     .badge-waiting_parts { color: var(--info); }
-    .badge-ready { color: #a371f7; }
+    .badge-ready { color: var(--purple); }
+    .badge-held { color: #f0883e; border-color: #f0883e; }
     .badge-sold { color: #3fb950; }
+
     .item-details {
       font-size: 12px;
       color: var(--text-muted);
@@ -151,6 +162,15 @@
       margin-bottom: 8px;
     }
     .item-details span { color: #fff; }
+    .held-box {
+      background: rgba(240, 136, 62, 0.12);
+      border: 1px solid rgba(240, 136, 62, 0.35);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 8px 0;
+      font-size: 12px;
+      color: #f0883e;
+    }
     .expenses-box {
       background: #0d1117;
       border-radius: 6px;
@@ -179,21 +199,21 @@
 <body>
 
   <header>
-    <h1>📱 دفتر حساب موبایل</h1>
-    <p>داشبورد خرید، تعمیر، فروش و آرشیو گوشی‌ها</p>
+    <h1>📱 دفتر حساب و سرمایه ارباب</h1>
+    <p>داشبورد سرمایه در گردش، طلب همکاران و سود واقعی</p>
   </header>
 
   <div class="metrics">
     <div class="metric-card">
-      <div class="metric-title">سرمایه در گردش (موجودها)</div>
-      <div class="metric-value" id="statActiveCapital">۰</div>
+      <div class="metric-title">سرمایه در گردش (موجود روی میز)</div>
+      <div class="metric-value capital" id="statInStockCapital">۰</div>
     </div>
     <div class="metric-card">
-      <div class="metric-title">گوشی‌های روی میز/موجود</div>
-      <div class="metric-value" id="statInStock">۰</div>
+      <div class="metric-title">سرمایه دست همکار / طلبکاری</div>
+      <div class="metric-value debt" id="statHeldCapital">۰</div>
     </div>
     <div class="metric-card full">
-      <div class="metric-title">کل سود خالص کسب‌شده (آرشیو فروش)</div>
+      <div class="metric-title">کل سود خالص کسب‌شده (آرشیو تسویه‌شده)</div>
       <div class="metric-value profit" id="statTotalProfit">۰</div>
     </div>
   </div>
@@ -222,28 +242,30 @@
         </div>
       </div>
       <div class="form-group">
-        <label>وضعیت اولیه</label>
+        <label>وضعیت فعلی دستگاه</label>
         <select id="status">
           <option value="in_progress">در حال عیب‌یابی / روی میز</option>
           <option value="waiting_parts">منتظر قطعه (سفارش داده‌شده)</option>
-          <option value="ready">آماده فروش</option>
+          <option value="ready">آماده فروش در مغازه</option>
+          <option value="held">دست همکار (امانی / تست / پول نداده)</option>
         </select>
       </div>
-      <button type="submit" class="btn-primary">ثبت در انبار فعال</button>
+      <button type="submit" class="btn-primary">ثبت در سیستم</button>
     </form>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" id="tabActive" onclick="switchTab('active')">📦 گوشی‌های موجود (<span id="countActive">0</span>)</button>
-    <button class="tab-btn" id="tabSold" onclick="switchTab('sold')">📜 آرشیو فروخته‌شده‌ها (<span id="countSold">0</span>)</button>
+    <button class="tab-btn active" id="tabAllActive" onclick="switchTab('active')">📦 موجود روی میز (<span id="countActive">0</span>)</button>
+    <button class="tab-btn" id="tabHeld" onclick="switchTab('held')">🤝 دست همکار / طلب (<span id="countHeld">0</span>)</button>
+    <button class="tab-btn" id="tabSold" onclick="switchTab('sold')">📜 فروخته و تسویه (<span id="countSold">0</span>)</button>
   </div>
 
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="🔍 جستجو در مدل یا کد سریال..." oninput="render()">
+    <input type="text" id="searchInput" placeholder="🔍 جستجو در مدل، کد یا نام همکار..." oninput="render()">
   </div>
 
   <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
-    <button class="btn-secondary" onclick="exportToCSV()">خروجی فایل اکسل (کل داده‌ها)</button>
+    <button class="btn-secondary" onclick="exportToCSV()">خروجی فایل اکسل</button>
   </div>
 
   <div id="deviceList"></div>
@@ -261,7 +283,8 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      document.getElementById('tabActive').classList.toggle('active', tab === 'active');
+      document.getElementById('tabAllActive').classList.toggle('active', tab === 'active');
+      document.getElementById('tabHeld').classList.toggle('active', tab === 'held');
       document.getElementById('tabSold').classList.toggle('active', tab === 'sold');
       render();
     }
@@ -280,13 +303,22 @@
 
     document.getElementById('deviceForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      const st = document.getElementById('status').value;
+      let heldInfo = null;
+      if (st === 'held') {
+        const holder = prompt('گوشی دست چه کسی است؟ (نام شخص یا همکار):');
+        const debt = parseFloat(prompt('مبلغ بدهی یا ارزش توافق‌شده (تومان):')) || 0;
+        heldInfo = { holder: holder || 'نامشخص', debt: debt };
+      }
+
       const newDevice = {
         id: Date.now(),
         model: document.getElementById('model').value.trim(),
         imei: document.getElementById('imei').value.trim(),
         buyPrice: parseFloat(document.getElementById('buyPrice').value) || 0,
         buyDate: document.getElementById('buyDate').value,
-        status: document.getElementById('status').value,
+        status: st,
+        heldInfo: heldInfo,
         expenses: [],
         sellPrice: null,
         sellDate: null
@@ -310,15 +342,52 @@
       }
     }
 
-    function sellDevice(id) {
+    function sendToColleague(id) {
       const dev = devices.find(d => d.id === id);
       if (!dev) return;
-      const price = parseFloat(prompt(`مبلغ دریافتی فروش "${dev.model}" (تومان):`));
+      const holder = prompt(`گوشی "${dev.model}" تحویل کی داده شد؟`);
+      if (!holder) return;
+      const debt = parseFloat(prompt('مبلغ مورد انتظار تسویه / طلب (تومان):')) || 0;
+
+      dev.status = 'held';
+      dev.heldInfo = { holder, debt };
+      save();
+    }
+
+    function returnHeldToStock(id) {
+      if (confirm('آیا گوشی پس گرفته شد و به ویترین برگشت؟')) {
+        const dev = devices.find(d => d.id === id);
+        if (dev) {
+          dev.status = 'ready';
+          dev.heldInfo = null;
+          save();
+        }
+      }
+    }
+
+    function settleHeldSale(id) {
+      const dev = devices.find(d => d.id === id);
+      if (!dev) return;
+      const defaultPrice = dev.heldInfo ? dev.heldInfo.debt : '';
+      const price = parseFloat(prompt(`مبلغ نهایی وصول شده از ${dev.heldInfo ? dev.heldInfo.holder : 'طرف'} (تومان):`, defaultPrice));
       if (isNaN(price) || price <= 0) return alert('مبلغ نامعتبر است.');
 
       dev.sellPrice = price;
       dev.sellDate = new Date().toISOString().split('T')[0];
       dev.status = 'sold';
+      save();
+    }
+
+    function sellDevice(id) {
+      const dev = devices.find(d => d.id === id);
+      if (!dev) return;
+      const price = parseFloat(prompt(`مبلغ نقدی دریافتی فروش "${dev.model}" (تومان):`));
+      if (isNaN(price) || price <= 0) return alert('مبلغ نامعتبر است.');
+
+      dev.sellPrice = price;
+      dev.sellDate = new Date().toISOString().split('T')[0];
+      dev.status = 'sold';
+      dev.heldInfo = null;
       save();
     }
 
@@ -341,13 +410,14 @@
       }
     }
 
-    function getStatusLabel(s) {
-      switch(s) {
+    function getStatusLabel(dev) {
+      switch(dev.status) {
         case 'in_progress': return 'در حال تعمیر';
         case 'waiting_parts': return 'منتظر قطعه';
-        case 'ready': return 'آماده فروش';
-        case 'sold': return 'فروخته شد (آرشیو)';
-        default: return s;
+        case 'ready': return 'آماده در مغازه';
+        case 'held': return `دست همکار (${dev.heldInfo?.holder || 'امانی'})`;
+        case 'sold': return 'تسویه و فروخته شد';
+        default: return dev.status;
       }
     }
 
@@ -356,9 +426,11 @@
       const searchQuery = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       listEl.innerHTML = '';
 
-      let activeCapital = 0;
+      let inStockCapital = 0;
+      let heldCapital = 0;
       let totalProfit = 0;
       let countActive = 0;
+      let countHeld = 0;
       let countSold = 0;
 
       devices.forEach(dev => {
@@ -370,28 +442,40 @@
           if (dev.sellPrice) {
             totalProfit += (dev.sellPrice - totalCost);
           }
+        } else if (dev.status === 'held') {
+          countHeld++;
+          heldCapital += (dev.heldInfo?.debt > 0 ? dev.heldInfo.debt : totalCost);
         } else {
           countActive++;
-          activeCapital += totalCost;
+          inStockCapital += totalCost;
         }
       });
 
       document.getElementById('countActive').innerText = countActive;
+      document.getElementById('countHeld').innerText = countHeld;
       document.getElementById('countSold').innerText = countSold;
-      document.getElementById('statActiveCapital').innerText = formatNumber(activeCapital) + ' ت';
-      document.getElementById('statInStock').innerText = countActive + ' عدد';
+
+      document.getElementById('statInStockCapital').innerText = formatNumber(inStockCapital) + ' ت';
+      document.getElementById('statHeldCapital').innerText = formatNumber(heldCapital) + ' ت';
       document.getElementById('statTotalProfit').innerText = formatNumber(totalProfit) + ' ت';
 
       const filtered = devices.filter(dev => {
-        const matchesTab = (currentTab === 'sold') ? (dev.status === 'sold') : (dev.status !== 'sold');
+        let matchesTab = false;
+        if (currentTab === 'active') matchesTab = (dev.status !== 'sold' && dev.status !== 'held');
+        else if (currentTab === 'held') matchesTab = (dev.status === 'held');
+        else if (currentTab === 'sold') matchesTab = (dev.status === 'sold');
+
+        const holderName = dev.heldInfo?.holder || '';
         const matchesSearch = !searchQuery || 
           dev.model.toLowerCase().includes(searchQuery) || 
-          (dev.imei && dev.imei.toLowerCase().includes(searchQuery));
+          (dev.imei && dev.imei.toLowerCase().includes(searchQuery)) ||
+          holderName.toLowerCase().includes(searchQuery);
+
         return matchesTab && matchesSearch;
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 30px 0;">هیچ موردی یافت نشد.</div>`;
+        listEl.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 30px 0;">هیچ رکوردی در این بخش ثبت نشده است.</div>`;
         return;
       }
 
@@ -399,6 +483,16 @@
         const totalExpenses = dev.expenses.reduce((sum, item) => sum + item.amount, 0);
         const totalCost = dev.buyPrice + totalExpenses;
         const days = calculateDays(dev.buyDate, dev.sellDate);
+
+        let heldHtml = '';
+        if (dev.status === 'held' && dev.heldInfo) {
+          heldHtml = `
+            <div class="held-box">
+              ⚠️ <strong>گوشی دست:</strong> ${dev.heldInfo.holder}<br>
+              💰 <strong>مبلغ طلب / تسویه توافقی:</strong> ${formatNumber(dev.heldInfo.debt)} تومان
+            </div>
+          `;
+        }
 
         let profitInfo = '';
         if (dev.status === 'sold' && dev.sellPrice) {
@@ -408,12 +502,12 @@
 
           profitInfo = `
             <div style="margin-top: 8px; padding: 8px; background: rgba(63, 185, 80, 0.08); border: 1px solid rgba(63, 185, 80, 0.2); border-radius: 6px;">
-              <div>مبلغ فروش: <span style="color:#fff; font-weight:bold;">${formatNumber(dev.sellPrice)} تومان</span></div>
+              <div>مبلغ وصولی: <span style="color:#fff; font-weight:bold;">${formatNumber(dev.sellPrice)} تومان</span></div>
               <div style="font-size: 13px; font-weight: bold; color: ${profit >= 0 ? '#3fb950' : '#f85149'};">
                 سود خالص: ${formatNumber(profit)} تومان (بازده: ${roi}٪)
               </div>
               <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-                روزهای توقف: ${days} روز | میانگین سود روزانه: ${formatNumber(profitPerDay)} تومان
+                روزهای خواب سرمایه: ${days} روز | سود روزانه: ${formatNumber(profitPerDay)} ت
               </div>
             </div>
           `;
@@ -421,39 +515,44 @@
 
         let expensesHtml = '';
         if (dev.expenses.length > 0) {
-          expensesHtml = '<div class="expenses-box"><strong>هزینه‌ها و قطعات:</strong>' +
+          expensesHtml = '<div class="expenses-box"><strong>هزینه‌ها:</strong>' +
             dev.expenses.map(exp => `<div class="expense-row"><span>• ${exp.title}</span><span>${formatNumber(exp.amount)} ت</span></div>`).join('') +
             '</div>';
         }
 
         const card = document.createElement('div');
-        card.className = 'item-card';
+        card.className = `item-card ${dev.status === 'held' ? 'is-held' : ''}`;
         card.innerHTML = `
           <div class="item-top">
             <div>
               <div class="item-title">${dev.model}</div>
-              <div style="font-size: 11px; color: var(--text-muted);">${dev.imei ? 'شناسه/سریال: ' + dev.imei : 'بدون شناسه'}</div>
+              <div style="font-size: 11px; color: var(--text-muted);">${dev.imei ? 'شناسه: ' + dev.imei : 'بدون کد'}</div>
             </div>
-            <span class="badge badge-${dev.status}">${getStatusLabel(dev.status)}</span>
+            <span class="badge badge-${dev.status}">${getStatusLabel(dev)}</span>
           </div>
 
           <div class="item-details">
             <div>قیمت خرید: <span>${formatNumber(dev.buyPrice)} تومان</span></div>
-            <div>مجموع هزینه‌ها: <span>${formatNumber(totalExpenses)} تومان</span> | تمام‌شده: <span>${formatNumber(totalCost)} تومان</span></div>
-            <div>تاریخ ورود: <span>${dev.buyDate}</span> ${dev.sellDate ? '| تاریخ خروج: <span>' + dev.sellDate + '</span>' : ''}</div>
+            <div>هزینه‌ها: <span>${formatNumber(totalExpenses)} ت</span> | تمام‌شده برای شما: <span>${formatNumber(totalCost)} ت</span></div>
+            <div>تاریخ خرید: <span>${dev.buyDate}</span> ${dev.sellDate ? '| تسویه: <span>' + dev.sellDate + '</span>' : ''}</div>
+            ${heldHtml}
             ${profitInfo}
           </div>
 
           ${expensesHtml}
 
           <div class="item-actions">
-            ${dev.status !== 'sold' ? `
+            ${dev.status === 'held' ? `
+              <button class="btn-primary" style="background:#238636;" onclick="settleHeldSale(${dev.id})">💵 وصول پول و بستن حساب</button>
+              <button class="btn-warning" onclick="returnHeldToStock(${dev.id})">↩️ پس گرفتن گوشی به مغازه</button>
+            ` : dev.status !== 'sold' ? `
               <button class="btn-secondary" onclick="addExpense(${dev.id})">➕ ثبت خرج</button>
-              <button class="btn-secondary" style="color: #3fb950;" onclick="sellDevice(${dev.id})">💰 ثبت فروش</button>
+              <button class="btn-warning" onclick="sendToColleague(${dev.id})">🤝 دادن به همکار/امانی</button>
+              <button class="btn-secondary" style="color: #3fb950;" onclick="sellDevice(${dev.id})">💰 فروش نقدی</button>
             ` : `
-              <button class="btn-restore" onclick="returnToStock(${dev.id})">↩️ بازگردانی به انبار</button>
+              <button class="btn-restore" onclick="returnToStock(${dev.id})">↩️ بازگردانی رکورد</button>
             `}
-            <button class="btn-danger" onclick="removeDevice(${dev.id})">حذف کامل</button>
+            <button class="btn-danger" onclick="removeDevice(${dev.id})">حذف</button>
           </div>
         `;
         listEl.appendChild(card);
@@ -463,20 +562,23 @@
     function exportToCSV() {
       if (devices.length === 0) return alert('اطلاعاتی وجود ندارد.');
       let csv = '\uFEFF';
-      csv += 'مدل,شناسه,وضعیت,قیمت خرید,مجموع خرج,بهای تمام شده,قیمت فروش,سود خالص,روزهای توقف,تاریخ ورود,تاریخ فروش\n';
+      csv += 'مدل,شناسه,وضعیت,شخص امانت‌گیرنده,طلب توافقی,قیمت خرید,خرج,تمام شده,قیمت فروش,سود خالص,روزهای خواب,تاریخ خرید,تاریخ فروش\n';
 
       devices.forEach(d => {
         const totalExp = d.expenses.reduce((s, e) => s + e.amount, 0);
         const cost = d.buyPrice + totalExp;
         const profit = d.sellPrice ? (d.sellPrice - cost) : 0;
         const days = calculateDays(d.buyDate, d.sellDate);
-        csv += `"${d.model}","${d.imei || ''}","${getStatusLabel(d.status)}",${d.buyPrice},${totalExp},${cost},${d.sellPrice || 0},${profit},${days},"${d.buyDate}","${d.sellDate || ''}"\n`;
+        const holder = d.heldInfo?.holder || '';
+        const debt = d.heldInfo?.debt || 0;
+
+        csv += `"${d.model}","${d.imei || ''}","${getStatusLabel(d)}","${holder}",${debt},${d.buyPrice},${totalExp},${cost},${d.sellPrice || 0},${profit},${days},"${d.buyDate}","${d.sellDate || ''}"\n`;
       });
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = `mobile_archive_${new Date().toISOString().split('T')[0]}.csv`;
+      link.download = `mobile_ledger_${new Date().toISOString().split('T')[0]}.csv`;
       link.click();
     }
 
