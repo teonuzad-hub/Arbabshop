@@ -3,416 +3,484 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>فروشگاه آنلاین</title>
+  <title>دفتر حساب ارباب | خرید، تعمیر و فروش موبایل</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --danger: #ef4444;
-      --success: #22c55e;
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-border: #30363d;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --primary: #238636;
+      --danger: #da3633;
+      --warning: #d29922;
+      --info: #58a6ff;
+      --input-bg: #0b0e14;
+      --input-border: #21262d;
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
     }
-
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 60px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.5;
     }
-
     header {
-      background-color: #0b1120;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
     }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.5px;
+    header h1 {
+      font-size: 18px;
+      color: #fff;
     }
-
-    .cart-btn {
-      background: #1e293b;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.5rem 1.2rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-
-    .cart-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .badge {
-      background: var(--accent);
-      color: #000;
-      font-weight: bold;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-    }
-
-    main {
-      max-width: 1200px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .hero h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero p {
+    header p {
+      font-size: 12px;
       color: var(--text-muted);
+      margin-top: 4px;
     }
-
-    .products-grid {
+    .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
-
-    .product-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-
-    .product-image {
-      width: 100%;
-      height: 200px;
-      background: #0b1120;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .product-info {
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .product-title {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .product-desc {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
-      flex-grow: 1;
-    }
-
-    .product-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: auto;
-    }
-
-    .product-price {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .btn-buy {
-      background: var(--accent);
-      color: #0b1120;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-buy:hover {
-      background: var(--accent-hover);
-      color: #fff;
-    }
-
-    /* مودال سبد خرید */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-    }
-
-    .modal-content {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      width: 90%;
-      max-width: 500px;
-      border-radius: 14px;
-      padding: 1.5rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.8rem;
-      margin-bottom: 1rem;
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-
-    .cart-items {
-      max-height: 280px;
-      overflow-y: auto;
-      margin-bottom: 1.5rem;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid #26334d;
-    }
-
-    .cart-item-name {
-      font-size: 0.95rem;
-    }
-
-    .cart-item-remove {
-      color: var(--danger);
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 0.85rem;
-      margin-right: 10px;
-    }
-
-    .cart-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.1rem;
-      font-weight: bold;
-      margin-bottom: 1.5rem;
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-
-    .btn-checkout {
-      width: 100%;
-      background: var(--success);
-      color: #fff;
-      border: none;
-      padding: 0.8rem;
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
       border-radius: 8px;
-      font-size: 1rem;
-      font-weight: bold;
+      padding: 12px;
+    }
+    .metric-card.full { grid-column: span 2; }
+    .metric-title { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-value { font-size: 17px; font-weight: bold; color: #fff; }
+    .metric-value.profit { color: #3fb950; }
+    
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .card h2 { font-size: 14px; color: #fff; margin-bottom: 12px; }
+    .form-group { margin-bottom: 10px; }
+    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      direction: rtl;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--info); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button {
       cursor: pointer;
-      transition: opacity 0.2s;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 12px;
     }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 10px; font-size: 13px; margin-top: 4px; }
+    .btn-secondary { background: #21262d; color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-restore { background: #8957e5; color: #fff; }
 
-    .btn-checkout:hover {
-      opacity: 0.9;
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 8px;
     }
-
-    .empty-cart-msg {
-      text-align: center;
+    .tab-btn {
+      background: none;
+      border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 2rem 0;
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 6px;
+    }
+    .tab-btn.active {
+      background: #21262d;
+      color: #fff;
+      border-color: var(--card-border);
+    }
+
+    .item-card {
+      background: #11141a;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .item-title { font-weight: bold; font-size: 14px; color: #fff; }
+    .badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 12px;
+      border: 1px solid currentColor;
+    }
+    .badge-in_progress { color: var(--warning); }
+    .badge-waiting_parts { color: var(--info); }
+    .badge-ready { color: #a371f7; }
+    .badge-sold { color: #3fb950; }
+    .item-details {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      border-bottom: 1px dashed var(--card-border);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .item-details span { color: #fff; }
+    .expenses-box {
+      background: #0d1117;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 8px 0;
+      font-size: 11px;
+    }
+    .expense-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+    .expense-row span:last-child { color: #e6edf3; }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .search-box {
+      margin-bottom: 12px;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">فروشگاه پارس</div>
-    <button class="cart-btn" onclick="openCart()">
-      🛒 سبد خرید
-      <span class="badge" id="cart-count">0</span>
-    </button>
+    <h1>📱 دفتر حساب موبایل</h1>
+    <p>داشبورد خرید، تعمیر، فروش و آرشیو گوشی‌ها</p>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>جدیدترین محصولات الکترونیک و موبایل</h1>
-      <p>تضمین سلامت کالا، مهلت تست و بهترین قیمت بازار</p>
-    </section>
-
-    <section class="products-grid" id="products-list"></section>
-  </main>
-
-  <!-- سبد خرید مودال -->
-  <div class="modal-overlay" id="cart-modal" onclick="closeCartOnBg(event)">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>سبد خرید شما</h3>
-        <button class="modal-close" onclick="closeCart()">✕</button>
-      </div>
-      <div class="cart-items" id="cart-items-container"></div>
-      <div class="cart-total">
-        <span>مبلغ قابل پرداخت:</span>
-        <span id="cart-total-price">۰ تومان</span>
-      </div>
-      <button class="btn-checkout" onclick="checkout()">ثبت نهایی سفارش</button>
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-title">سرمایه در گردش (موجودها)</div>
+      <div class="metric-value" id="statActiveCapital">۰</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-title">گوشی‌های روی میز/موجود</div>
+      <div class="metric-value" id="statInStock">۰</div>
+    </div>
+    <div class="metric-card full">
+      <div class="metric-title">کل سود خالص کسب‌شده (آرشیو فروش)</div>
+      <div class="metric-value profit" id="statTotalProfit">۰</div>
     </div>
   </div>
 
-  <script>
-    // دیتای محصولات
-    const products = [
-      { id: 1, name: "آیفون ۱۵ پرو ۲۵۶ گیگ", price: 78000000, icon: "📱", desc: "پک اصلی، پارت نامبر CH، دوسیم‌کارت فعال" },
-      { id: 2, name: "آیفون ۱۳ نرمال ۱۲۸ گیگ", price: 43500000, icon: "📱", desc: "نات اکتیو اصلی، سلامت باتری ۱۰۰ درصد" },
-      { id: 3, name: "شیاومی ردمی نوت ۱۳ پرو", price: 17200000, icon: "📱", desc: "دوربین ۲۰۰ مگاپیکسل، رم ۸ گیگابایت" },
-      { id: 4, name: "ایرپاد پرو ۲ تایپ‌سی", price: 12800000, icon: "🎧", desc: "نویزکنسلینگ فعال با گارانتی ۱۸ ماهه" },
-      { id: 5, name: "شارژر ۲۰ وات اورجینال اپل", price: 1450000, icon: "🔌", desc: "پین سه شاخه، همراه با کد اصالت" },
-      { id: 6, name: "پاوربانک ۲۰ هزار فست‌شارژ", price: 2100000, icon: "🔋", desc: "خروجی ۲۲.۵ وات، دارای دو پورت ورودی/خروجی" }
-    ];
-
-    let cart = [];
-
-    // فرمت عدد به تومان با جداکننده
-    function formatPrice(num) {
-      return num.toLocaleString('fa-IR') + ' تومان';
-    }
-
-    // رندر محصولات
-    function renderProducts() {
-      const list = document.getElementById("products-list");
-      list.innerHTML = products.map(p => `
-        <div class="product-card">
-          <div class="product-image">${p.icon}</div>
-          <div class="product-info">
-            <h3 class="product-title">${p.name}</h3>
-            <p class="product-desc">${p.desc}</p>
-            <div class="product-footer">
-              <span class="product-price">${formatPrice(p.price)}</span>
-              <button class="btn-buy" onclick="addToCart(${p.id})">افزودن</button>
-            </div>
-          </div>
+  <div class="card">
+    <h2>➕ ثبت دستگاه جدید</h2>
+    <form id="deviceForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>مدل گوشی *</label>
+          <input type="text" id="model" placeholder="مثلاً iPhone 13 Pro 256" required>
         </div>
-      `).join('');
+        <div class="form-group">
+          <label>سریال / کد دستگاه</label>
+          <input type="text" id="imei" placeholder="اختیاری">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>قیمت خرید (تومان) *</label>
+          <input type="number" id="buyPrice" placeholder="مثلاً 24000000" required>
+        </div>
+        <div class="form-group">
+          <label>تاریخ ورود *</label>
+          <input type="date" id="buyDate" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>وضعیت اولیه</label>
+        <select id="status">
+          <option value="in_progress">در حال عیب‌یابی / روی میز</option>
+          <option value="waiting_parts">منتظر قطعه (سفارش داده‌شده)</option>
+          <option value="ready">آماده فروش</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">ثبت در انبار فعال</button>
+    </form>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabActive" onclick="switchTab('active')">📦 گوشی‌های موجود (<span id="countActive">0</span>)</button>
+    <button class="tab-btn" id="tabSold" onclick="switchTab('sold')">📜 آرشیو فروخته‌شده‌ها (<span id="countSold">0</span>)</button>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 جستجو در مدل یا کد سریال..." oninput="render()">
+  </div>
+
+  <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+    <button class="btn-secondary" onclick="exportToCSV()">خروجی فایل اکسل (کل داده‌ها)</button>
+  </div>
+
+  <div id="deviceList"></div>
+
+  <script>
+    let devices = JSON.parse(localStorage.getItem('arbab_devices') || '[]');
+    let currentTab = 'active';
+
+    document.getElementById('buyDate').value = new Date().toISOString().split('T')[0];
+
+    function save() {
+      localStorage.setItem('arbab_devices', JSON.stringify(devices));
+      render();
     }
 
-    // افزودن به سبد
-    function addToCart(id) {
-      const product = products.find(p => p.id === id);
-      if (product) {
-        cart.push(product);
-        updateCartUI();
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabActive').classList.toggle('active', tab === 'active');
+      document.getElementById('tabSold').classList.toggle('active', tab === 'sold');
+      render();
+    }
+
+    function formatNumber(num) {
+      if (isNaN(num)) return '۰';
+      return Number(num).toLocaleString('fa-IR');
+    }
+
+    function calculateDays(startDate, endDate) {
+      const s = new Date(startDate);
+      const e = endDate ? new Date(endDate) : new Date();
+      const diff = Math.floor((e - s) / (1000 * 60 * 60 * 24));
+      return diff >= 0 ? diff : 0;
+    }
+
+    document.getElementById('deviceForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newDevice = {
+        id: Date.now(),
+        model: document.getElementById('model').value.trim(),
+        imei: document.getElementById('imei').value.trim(),
+        buyPrice: parseFloat(document.getElementById('buyPrice').value) || 0,
+        buyDate: document.getElementById('buyDate').value,
+        status: document.getElementById('status').value,
+        expenses: [],
+        sellPrice: null,
+        sellDate: null
+      };
+      devices.unshift(newDevice);
+      save();
+      this.reset();
+      document.getElementById('buyDate').value = new Date().toISOString().split('T')[0];
+    });
+
+    function addExpense(id) {
+      const title = prompt('عنوان خرج (مثال: ال‌سی‌دی روکاری، شابلون، آی‌سی):');
+      if (!title) return;
+      const amount = parseFloat(prompt('مبلغ به تومان:'));
+      if (isNaN(amount) || amount <= 0) return alert('مبلغ نامعتبر است.');
+
+      const dev = devices.find(d => d.id === id);
+      if (dev) {
+        dev.expenses.push({ title, amount });
+        save();
       }
     }
 
-    // حذف از سبد
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCartUI();
+    function sellDevice(id) {
+      const dev = devices.find(d => d.id === id);
+      if (!dev) return;
+      const price = parseFloat(prompt(`مبلغ دریافتی فروش "${dev.model}" (تومان):`));
+      if (isNaN(price) || price <= 0) return alert('مبلغ نامعتبر است.');
+
+      dev.sellPrice = price;
+      dev.sellDate = new Date().toISOString().split('T')[0];
+      dev.status = 'sold';
+      save();
     }
 
-    // به‌روزرسانی بخش سبد خرید
-    function updateCartUI() {
-      document.getElementById("cart-count").innerText = cart.length;
-
-      const container = document.getElementById("cart-items-container");
-      if (cart.length === 0) {
-        container.innerHTML = '<div class="empty-cart-msg">سبد خرید شما در حال حاضر خالی است.</div>';
-      } else {
-        container.innerHTML = cart.map((item, index) => `
-          <div class="cart-item">
-            <div>
-              <span class="cart-item-name">${item.name}</span>
-              <div style="font-size:0.8rem; color:var(--text-muted);">${formatPrice(item.price)}</div>
-            </div>
-            <button class="cart-item-remove" onclick="removeFromCart(${index})">حذف</button>
-          </div>
-        `).join('');
+    function returnToStock(id) {
+      if (confirm('آیا این گوشی از حالت فروش خارج شده و به انبار فعال برگردد؟')) {
+        const dev = devices.find(d => d.id === id);
+        if (dev) {
+          dev.status = 'ready';
+          dev.sellPrice = null;
+          dev.sellDate = null;
+          save();
+        }
       }
-
-      const total = cart.reduce((sum, item) => sum + item.price, 0);
-      document.getElementById("cart-total-price").innerText = formatPrice(total);
     }
 
-    // مدیریت مودال
-    function openCart() {
-      document.getElementById("cart-modal").style.display = "flex";
+    function removeDevice(id) {
+      if (confirm('آیا این رکورد به طور کامل از سیستم حذف شود؟')) {
+        devices = devices.filter(d => d.id !== id);
+        save();
+      }
     }
 
-    function closeCart() {
-      document.getElementById("cart-modal").style.display = "none";
+    function getStatusLabel(s) {
+      switch(s) {
+        case 'in_progress': return 'در حال تعمیر';
+        case 'waiting_parts': return 'منتظر قطعه';
+        case 'ready': return 'آماده فروش';
+        case 'sold': return 'فروخته شد (آرشیو)';
+        default: return s;
+      }
     }
 
-    function closeCartOnBg(e) {
-      if (e.target.id === "cart-modal") closeCart();
-    }
+    function render() {
+      const listEl = document.getElementById('deviceList');
+      const searchQuery = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      listEl.innerHTML = '';
 
-    function checkout() {
-      if (cart.length === 0) {
-        alert("سبد خرید شما خالی است!");
+      let activeCapital = 0;
+      let totalProfit = 0;
+      let countActive = 0;
+      let countSold = 0;
+
+      devices.forEach(dev => {
+        const totalExpenses = dev.expenses.reduce((sum, item) => sum + item.amount, 0);
+        const totalCost = dev.buyPrice + totalExpenses;
+
+        if (dev.status === 'sold') {
+          countSold++;
+          if (dev.sellPrice) {
+            totalProfit += (dev.sellPrice - totalCost);
+          }
+        } else {
+          countActive++;
+          activeCapital += totalCost;
+        }
+      });
+
+      document.getElementById('countActive').innerText = countActive;
+      document.getElementById('countSold').innerText = countSold;
+      document.getElementById('statActiveCapital').innerText = formatNumber(activeCapital) + ' ت';
+      document.getElementById('statInStock').innerText = countActive + ' عدد';
+      document.getElementById('statTotalProfit').innerText = formatNumber(totalProfit) + ' ت';
+
+      const filtered = devices.filter(dev => {
+        const matchesTab = (currentTab === 'sold') ? (dev.status === 'sold') : (dev.status !== 'sold');
+        const matchesSearch = !searchQuery || 
+          dev.model.toLowerCase().includes(searchQuery) || 
+          (dev.imei && dev.imei.toLowerCase().includes(searchQuery));
+        return matchesTab && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 30px 0;">هیچ موردی یافت نشد.</div>`;
         return;
       }
-      alert("سفارش شما با موفقیت ثبت شد.");
-      cart = [];
-      updateCartUI();
-      closeCart();
+
+      filtered.forEach(dev => {
+        const totalExpenses = dev.expenses.reduce((sum, item) => sum + item.amount, 0);
+        const totalCost = dev.buyPrice + totalExpenses;
+        const days = calculateDays(dev.buyDate, dev.sellDate);
+
+        let profitInfo = '';
+        if (dev.status === 'sold' && dev.sellPrice) {
+          const profit = dev.sellPrice - totalCost;
+          const roi = totalCost > 0 ? ((profit / totalCost) * 100).toFixed(1) : 0;
+          const profitPerDay = days > 0 ? Math.round(profit / days) : profit;
+
+          profitInfo = `
+            <div style="margin-top: 8px; padding: 8px; background: rgba(63, 185, 80, 0.08); border: 1px solid rgba(63, 185, 80, 0.2); border-radius: 6px;">
+              <div>مبلغ فروش: <span style="color:#fff; font-weight:bold;">${formatNumber(dev.sellPrice)} تومان</span></div>
+              <div style="font-size: 13px; font-weight: bold; color: ${profit >= 0 ? '#3fb950' : '#f85149'};">
+                سود خالص: ${formatNumber(profit)} تومان (بازده: ${roi}٪)
+              </div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                روزهای توقف: ${days} روز | میانگین سود روزانه: ${formatNumber(profitPerDay)} تومان
+              </div>
+            </div>
+          `;
+        }
+
+        let expensesHtml = '';
+        if (dev.expenses.length > 0) {
+          expensesHtml = '<div class="expenses-box"><strong>هزینه‌ها و قطعات:</strong>' +
+            dev.expenses.map(exp => `<div class="expense-row"><span>• ${exp.title}</span><span>${formatNumber(exp.amount)} ت</span></div>`).join('') +
+            '</div>';
+        }
+
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-top">
+            <div>
+              <div class="item-title">${dev.model}</div>
+              <div style="font-size: 11px; color: var(--text-muted);">${dev.imei ? 'شناسه/سریال: ' + dev.imei : 'بدون شناسه'}</div>
+            </div>
+            <span class="badge badge-${dev.status}">${getStatusLabel(dev.status)}</span>
+          </div>
+
+          <div class="item-details">
+            <div>قیمت خرید: <span>${formatNumber(dev.buyPrice)} تومان</span></div>
+            <div>مجموع هزینه‌ها: <span>${formatNumber(totalExpenses)} تومان</span> | تمام‌شده: <span>${formatNumber(totalCost)} تومان</span></div>
+            <div>تاریخ ورود: <span>${dev.buyDate}</span> ${dev.sellDate ? '| تاریخ خروج: <span>' + dev.sellDate + '</span>' : ''}</div>
+            ${profitInfo}
+          </div>
+
+          ${expensesHtml}
+
+          <div class="item-actions">
+            ${dev.status !== 'sold' ? `
+              <button class="btn-secondary" onclick="addExpense(${dev.id})">➕ ثبت خرج</button>
+              <button class="btn-secondary" style="color: #3fb950;" onclick="sellDevice(${dev.id})">💰 ثبت فروش</button>
+            ` : `
+              <button class="btn-restore" onclick="returnToStock(${dev.id})">↩️ بازگردانی به انبار</button>
+            `}
+            <button class="btn-danger" onclick="removeDevice(${dev.id})">حذف کامل</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
     }
 
-    // اجرا در آغاز
-    renderProducts();
-    updateCartUI();
+    function exportToCSV() {
+      if (devices.length === 0) return alert('اطلاعاتی وجود ندارد.');
+      let csv = '\uFEFF';
+      csv += 'مدل,شناسه,وضعیت,قیمت خرید,مجموع خرج,بهای تمام شده,قیمت فروش,سود خالص,روزهای توقف,تاریخ ورود,تاریخ فروش\n';
+
+      devices.forEach(d => {
+        const totalExp = d.expenses.reduce((s, e) => s + e.amount, 0);
+        const cost = d.buyPrice + totalExp;
+        const profit = d.sellPrice ? (d.sellPrice - cost) : 0;
+        const days = calculateDays(d.buyDate, d.sellDate);
+        csv += `"${d.model}","${d.imei || ''}","${getStatusLabel(d.status)}",${d.buyPrice},${totalExp},${cost},${d.sellPrice || 0},${profit},${days},"${d.buyDate}","${d.sellDate || ''}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `mobile_archive_${new Date().toISOString().split('T')[0]}.csv`;
+      link.click();
+    }
+
+    render();
   </script>
 </body>
 </html>
