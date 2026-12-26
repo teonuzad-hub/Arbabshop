@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دفتر حساب ارباب | مدیریت سرمایه و صندوق‌ها</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-border: #30363d;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --primary: #238636;
+      --primary-hover: #2ea043;
+      --danger: #da3633;
+      --warning: #d29922;
+      --info: #58a6ff;
+      --purple: #a371f7;
+      --input-bg: #0b0e14;
+      --input-border: #21262d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 12px; line-height: 1.5; font-size: 14px; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--card); border: 1px solid var(--card-border); border-radius: 8px; margin-bottom: 12px; }
+    .header h1 { font-size: 1.1rem; color: #fff; }
+    .funds-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 600px) { .funds-grid { grid-template-columns: 1fr 1fr; } }
+    .fund-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; border-top: 4px solid var(--info); }
+    .fund-card.custom { border-top-color: var(--purple); }
+    .fund-title { font-weight: bold; font-size: 1rem; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .fund-stats { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+    .stat-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #21262d; padding: 3px 0; }
+    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .card h2 { font-size: 0.95rem; margin-bottom: 10px; color: #fff; border-bottom: 1px solid var(--card-border); padding-bottom: 6px; }
+    .form-group { margin-bottom: 10px; }
+    label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); color: #fff; padding: 8px; border-radius: 6px; font-size: 0.9rem; }
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+    button { cursor: pointer; border: none; border-radius: 6px; padding: 9px; font-weight: bold; font-size: 0.9rem; width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:active { background: var(--primary-hover); }
+    .btn-danger { background: var(--danger); color: #fff; padding: 4px 8px; font-size: 0.75rem; width: auto; }
+    .btn-settle { background: var(--warning); color: #000; padding: 4px 8px; font-size: 0.75rem; width: auto; }
+    .phone-item { background: #11161d; border: 1px solid var(--card-border); border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+    .phone-item-header { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 6px; }
+    .tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+    .tag-iraq { background: #1f3a5f; color: var(--info); }
+    .tag-custom { background: #3d1f5f; color: var(--purple); }
+    .tag-collab { background: #4d3a0f; color: var(--warning); }
+    .tag-sold { background: #133a1e; color: #4ac26b; }
+    .phone-details { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+    .target-price { color: #58a6ff; font-weight: bold; }
+    .actions { display: flex; gap: 6px; justify-content: flex-end; align-items: center; border-top: 1px solid #21262d; padding-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>دفتر حساب و گردش سرمایه ارباب</h1>
+    <span style="font-size: 0.75rem; color: var(--text-muted);">قانون: ۲۰٪ سود هر گردش × ۳ گردش</span>
+  </div>
+
+  <div class="funds-grid">
+    <div class="fund-card">
+      <div class="fund-title">
+        <span>صندوق آیفون عراق</span>
+        <span class="tag tag-iraq">سالم / وارداتی</span>
+      </div>
+      <div class="fund-stats">
+        <div class="stat-row"><span>کل سرمایه موجود:</span><b id="fund-iraq-cap">0 م.ت</b></div>
+        <div class="stat-row"><span>گوشی‌های موجود:</span><b id="fund-iraq-count">0 عدد</b></div>
+        <div class="stat-row"><span>هدف هر دور (+20%):</span><b id="fund-iraq-turn" style="color:var(--info);">0 م.ت</b></div>
+        <div class="stat-row"><span>هدف ۳ دور در ماه:</span><b id="fund-iraq-month" style="color:#4ac26b;">0 م.ت سود</b></div>
+      </div>
+    </div>
+
+    <div class="fund-card custom">
+      <div class="fund-title">
+        <span>صندوق گوشی جمع‌شده</span>
+        <span class="tag tag-custom">تعمیری / قطعات</span>
+      </div>
+      <div class="fund-stats">
+        <div class="stat-row"><span>کل سرمایه خوابیده:</span><b id="fund-custom-cap">0 م.ت</b></div>
+        <div class="stat-row"><span>گوشی‌های آماده/باز:</span><b id="fund-custom-count">0 عدد</b></div>
+        <div class="stat-row"><span>هدف هر دور (+20%):</span><b id="fund-custom-turn" style="color:var(--purple);">0 م.ت</b></div>
+        <div class="stat-row"><span>هدف ۳ دور در ماه:</span><b id="fund-custom-month" style="color:#4ac26b;">0 م.ت سود</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ثبت دستگاه جدید</h2>
+    <div class="form-group">
+      <label>صندوق مربوطه</label>
+      <select id="p-fund">
+        <option value="iraq">آیفون مستقیم عراق</option>
+        <option value="custom">گوشی جمع‌شده (بورد/قطعات)</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>مدل گوشی</label>
+        <input type="text" id="p-model" placeholder="مثال: iPhone 13 128">
+      </div>
+      <div class="form-group">
+        <label>قیمت تمام‌شده (تومان)</label>
+        <input type="number" id="p-cost" placeholder="خرید + قطعه و خرج">
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>تاریخ ورود / آماده‌شدن</label>
+        <input type="date" id="p-date">
+      </div>
+      <div class="form-group">
+        <label>وضعیت اولیه</label>
+        <select id="p-status">
+          <option value="ready">آماده فروش در مغازه</option>
+          <option value="collab">دست همکار (امانی/قرضی)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" id="collab-name-div" style="display:none;">
+      <label>نام همکار / طلبکار</label>
+      <input type="text" id="p-collab" placeholder="مثال: احمد علوی">
+    </div>
+    <button class="btn-primary" onclick="addPhone()">ثبت در دفتر حساب</button>
+  </div>
+
+  <div class="card">
+    <h2>لیست دستگاه‌ها و انبار موجود</h2>
+    <div id="phone-list"></div>
+  </div>
+
+  <script>
+    document.getElementById('p-date').valueAsDate = new Date();
+    document.getElementById('p-status').addEventListener('change', function(e) {
+      document.getElementById('collab-name-div').style.display = e.target.value === 'collab' ? 'block' : 'none';
+    });
+
+    let phones = JSON.parse(localStorage.getItem('arbab_phones') || '[]');
+
+    function save() {
+      localStorage.setItem('arbab_phones', JSON.stringify(phones));
+      render();
+    }
+
+    function addPhone() {
+      const fund = document.getElementById('p-fund').value;
+      const model = document.getElementById('p-model').value.trim();
+      const cost = parseFloat(document.getElementById('p-cost').value);
+      const date = document.getElementById('p-date').value;
+      const status = document.getElementById('p-status').value;
+      const collab = document.getElementById('p-collab').value.trim();
+
+      if (!model || isNaN(cost) || cost <= 0) {
+        alert('مدل و مبلغ تمام‌شده را دقیق وارد کنید.');
+        return;
+      }
+
+      phones.unshift({
+        id: Date.now(),
+        fund,
+        model,
+        cost,
+        date: date || new Date().toISOString().split('T')[0],
+        status,
+        collab: status === 'collab' ? collab : ''
+      });
+
+      document.getElementById('p-model').value = '';
+      document.getElementById('p-cost').value = '';
+      document.getElementById('p-collab').value = '';
+      save();
+    }
+
+    function removePhone(id) {
+      if (confirm('حذف شود؟')) {
+        phones = phones.filter(p => p.id !== id);
+        save();
+      }
+    }
+
+    function toggleStatus(id) {
+      const p = phones.find(x => x.id === id);
+      if (p) {
+        if (p.status === 'sold') {
+          p.status = 'ready';
+        } else {
+          p.status = 'sold';
+        }
+        save();
+      }
+    }
+
+    function getDaysPast(dateStr) {
+      const now = new Date();
+      const past = new Date(dateStr);
+      const diff = Math.floor((now - past) / (1000 * 60 * 60 * 24));
+      return isNaN(diff) || diff < 0 ? 0 : diff;
+    }
+
+    function formatNumber(num) {
+      return num.toLocaleString('fa-IR');
+    }
+
+    function render() {
+      const list = document.getElementById('phone-list');
+      list.innerHTML = '';
+
+      let iraqCap = 0, iraqCount = 0;
+      let customCap = 0, customCount = 0;
+
+      phones.forEach(p => {
+        if (p.status !== 'sold') {
+          if (p.fund === 'iraq') {
+            iraqCap += p.cost;
+            iraqCount++;
+          } else {
+            customCap += p.cost;
+            customCount++;
+          }
+        }
+
+        const targetPrice = Math.round(p.cost * 1.2);
+        const days = getDaysPast(p.date);
+
+        let statusBadge = '';
+        if (p.status === 'sold') statusBadge = '<span class="tag tag-sold">فروخته شده / تسویه</span>';
+        else if (p.status === 'collab') statusBadge = `<span class="tag tag-collab">دست ${p.collab || 'همکار'}</span>`;
+        else statusBadge = '<span class="tag tag-iraq">موجود در مغازه</span>';
+
+        const item = document.createElement('div');
+        item.className = 'phone-item';
+        item.innerHTML = `
+          <div class="phone-item-header">
+            <span>${p.model}</span>
+            <span class="tag ${p.fund === 'iraq' ? 'tag-iraq' : 'tag-custom'}">${p.fund === 'iraq' ? 'آیفون عراق' : 'جمع‌شده'}</span>
+          </div>
+          <div class="phone-details">
+            <div>بهای تمام‌شده: <b>${formatNumber(p.cost)} ت</b></div>
+            <div>هدف فروش (+۲۰٪): <span class="target-price">${formatNumber(targetPrice)} ت</span></div>
+            <div>تاریخ ثبت: ${p.date} (${days} روز پیش)</div>
+            <div>وضعیت: ${statusBadge}</div>
+          </div>
+          <div class="actions">
+            <button class="btn-settle" onclick="toggleStatus(${p.id})">
+              ${p.status === 'sold' ? 'برگشت به موجودی' : 'ثبت فروش و تسویه'}
+            </button>
+            <button class="btn-danger" onclick="removePhone(${p.id})">حذف</button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      document.getElementById('fund-iraq-cap').innerText = formatNumber(iraqCap) + ' تومان';
+      document.getElementById('fund-iraq-count').innerText = iraqCount + ' دستگاه';
+      document.getElementById('fund-iraq-turn').innerText = formatNumber(Math.round(iraqCap * 1.2)) + ' تومان';
+      document.getElementById('fund-iraq-month').innerText = formatNumber(Math.round(iraqCap * 0.2 * 3)) + ' ت';
+
+      document.getElementById('fund-custom-cap').innerText = formatNumber(customCap) + ' تومان';
+      document.getElementById('fund-custom-count').innerText = customCount + ' دستگاه';
+      document.getElementById('fund-custom-turn').innerText = formatNumber(Math.round(customCap * 1.2)) + ' تومان';
+      document.getElementById('fund-custom-month').innerText = formatNumber(Math.round(customCap * 0.2 * 3)) + ' ت';
+    }
+
+    render();
+  </script>
+</body>
+</html>
