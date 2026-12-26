@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه ارباب | واردات و فروش تخصصی آیفون</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #151b28;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: rgba(21, 27, 40, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .badge-top {
+      font-size: 11px;
+      background: var(--accent);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .hero {
+      padding: 35px 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 13px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-info h3 {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .product-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .product-price {
+      text-align: left;
+    }
+
+    .price-tag {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--success);
+      display: block;
+    }
+
+    .btn-order {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+
+    .features {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 30px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .feature-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-call {
+      display: inline-block;
+      width: 100%;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>فروشگاه ارباب</h1>
+    <span class="badge-top">واردات مستقیم</span>
+  </header>
+
+  <div class="hero">
+    <h2>مرکز تخصصی آیفون و قطعات اصلی</h2>
+    <p>تست کامل سخت‌افزاری، تضمین سلامت برد و قطعات، رجیستری معتبر و قیمت کف بازار</p>
+  </div>
+
+  <div class="container">
+    <div class="section-title">
+      📦 دستگاه‌های موجود ویژه
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-info">
+          <h3>iPhone 13 Pro 256GB</h3>
+          <p>باتری سلامت ۸۸٪ | در حد آکبند | تست کامل</p>
+        </div>
+        <div class="product-price">
+          <span class="price-tag">استعلام قیمت</span>
+          <button class="btn-order" onclick="orderItem('iPhone 13 Pro')">سفارش</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-info">
+          <h3>iPhone 12 128GB</h3>
+          <p>سرمه‌ای | بدون خط و خش | ریپک نشده</p>
+        </div>
+        <div class="product-price">
+          <span class="price-tag">استعلام قیمت</span>
+          <button class="btn-order" onclick="orderItem('iPhone 12')">سفارش</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-info">
+          <h3>iPhone 11 128GB</h3>
+          <p>سفید | پارت نامبر اصلی | مهلت تست کامل</p>
+        </div>
+        <div class="product-price">
+          <span class="price-tag">استعلام قیمت</span>
+          <button class="btn-order" onclick="orderItem('iPhone 11')">سفارش</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature-item">
+        <span>✅</span>
+        <span>تست تخصصی با منبع تغذیه، لوپ و جریان‌کشی دقیق قبل از تحویل</span>
+      </div>
+      <div class="feature-item">
+        <span>✅</span>
+        <span>تضمین اصالت شاسی، ال‌سی‌دی و فابریک بودن کلیه آی‌سی‌ها</span>
+      </div>
+      <div class="feature-item">
+        <span>✅</span>
+        <span>مهلت تست کتبی سخت‌افزاری برای تمام دستگاه‌های ارسالی</span>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h3>ثبت سفارش یا استعلام فوری</h3>
+      <p>جهت سفارش کالا، همکاری یا مشاوره فنی تعمیرات با ما در تماس باشید.</p>
+      <a href="https://wa.me/" class="btn-call" id="contactBtn">ارتباط و ثبت سفارش</a>
+    </div>
+
+    <footer>
+      © کلیه حقوق برای فروشگاه ارباب محفوظ است.
+    </footer>
+  </div>
+
+  <script>
+    function orderItem(model) {
+      alert('برای ثبت سفارش گوشی ' + model + ' از بخش ارتباط پایین اقدام نمایید.');
+    }
+  </script>
+</body>
+</html>
